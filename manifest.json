@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Salesforce Dark Theme",
+  "version": "2.0.0",
+  "description": "Dark theme for Salesforce using page inversion, with customizable accent colors.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Salesforce Dark Theme",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.lightning.force.com/*",
+        "https://*.my.salesforce.com/*",
+        "https://*.salesforce-setup.com/*",
+        "https://*.my.salesforce-setup.com/*",
+        "https://*.force.com/*",
+        "https://*.salesforce.com/*",
+        "https://*.visualforce.com/*",
+        "https://*.builder.salesforce-experience.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

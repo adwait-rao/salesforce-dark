@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salesforce Dark Theme</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot" id="brandDot"></span>
+      <h1>Salesforce Dark</h1>
+    </div>
+    <label class="switch" title="Enable or disable the theme">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main id="panel">
+    <section>
+      <h2>Accent color</h2>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent presets"></div>
+      <div class="custom">
+        <input type="color" id="picker" aria-label="Custom accent color">
+        <input type="text" id="hex" maxlength="7" spellcheck="false" aria-label="Hex value" placeholder="#4da3ff">
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <section>
+      <h2>Darkness</h2>
+      <div class="segmented" id="surfaces" role="radiogroup" aria-label="Darkness">
+        <button type="button" data-surface="soft">Soft</button>
+        <button type="button" data-surface="balanced">Balanced</button>
+        <button type="button" data-surface="deep">Deep</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Preview</h2>
+      <div class="preview">
+        <div class="pv-card">
+          <div class="pv-title">Opportunity</div>
+          <div class="pv-muted">Acme Corp - Renewal</div>
+          <div class="pv-row">
+            <a href="#" class="pv-link" tabindex="-1">View record</a>
+            <span class="pv-badge">Qualified</span>
+          </div>
+          <div class="pv-actions">
+            <button class="pv-btn" tabindex="-1">Cancel</button>
+            <button class="pv-btn brand" tabindex="-1">Save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Reload Salesforce tabs only if a page was open before installing.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
